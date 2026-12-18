@@ -18,6 +18,7 @@
   --red:#ff3b5c; --red-dark:#8f1024;
   --disp:'Unbounded','Segoe UI',system-ui,sans-serif;
   --body:'Rubik','Segoe UI',system-ui,sans-serif;
+  --barH:64px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -36,7 +37,7 @@ body{font-family:var(--body);color:var(--cream);min-height:100vh;background:line
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--copper),var(--amber));border-radius:8px;border:3px solid var(--bg0)}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--amber),var(--magenta))}
 *{scrollbar-width:thin;scrollbar-color:var(--copper) var(--bg0)}
-.topbar{position:fixed;top:0;left:0;right:0;z-index:900;height:64px;display:flex;align-items:center;gap:16px;padding:0 20px;background:rgba(23,18,51,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(245,166,35,.28);animation:barIn .6s cubic-bezier(.2,.9,.3,1) both}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:900;height:var(--barH);display:flex;align-items:center;gap:16px;padding:0 20px;background:rgba(23,18,51,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(245,166,35,.28);animation:barIn .6s cubic-bezier(.2,.9,.3,1) both}
 @keyframes barIn{from{transform:translateY(-100%)}to{transform:translateY(0)}}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:13px;letter-spacing:.06em;color:var(--cream);white-space:nowrap}
 .brand svg{width:30px;height:30px;flex:none}
@@ -53,7 +54,7 @@ body{font-family:var(--body);color:var(--cream);min-height:100vh;background:line
 .iconbtn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
 .iconbtn svg{width:20px;height:20px}
 .iconbtn:focus-visible,button:focus-visible,.chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-main{position:relative;z-index:1;padding:92px 16px 48px}
+main{position:relative;z-index:1;padding:calc(var(--barH) + 28px) 16px 48px}
 .task-card{max-width:900px;margin:0 auto;background:var(--paper);color:var(--ink);border-radius:24px;padding:28px 30px 24px;position:relative;border:1px solid #e8d5b5;box-shadow:0 30px 80px rgba(10,5,30,.55);animation:cardIn .7s cubic-bezier(.2,.9,.3,1) both .15s}
 .task-card::before{content:"";position:absolute;top:0;left:24px;right:24px;height:5px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,var(--copper),var(--amber),var(--magenta))}
 @keyframes cardIn{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:translateY(0)}}
@@ -64,7 +65,8 @@ main{position:relative;z-index:1;padding:92px 16px 48px}
 .eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
 .device-head h1{font-family:var(--disp);font-weight:700;font-size:clamp(19px,3.2vw,28px);line-height:1.15;margin:4px 0 5px}
 .hint{font-size:13px;color:var(--muted);line-height:1.45}
-.table-zone{margin-top:20px}
+.columns{display:flex;flex-direction:column;gap:20px;margin-top:20px}
+.col-left,.col-right{min-width:0;display:flex;flex-direction:column}
 .table-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px;flex-wrap:wrap}
 .t-label{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .counter{display:flex;align-items:center;gap:10px;background:var(--paper2);border:1px solid #e2cfa8;border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600;color:#6d5a41}
@@ -98,9 +100,8 @@ main{position:relative;z-index:1;padding:92px 16px 48px}
 @keyframes checkIn{from{transform:scale(.6) translateY(14px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
 @keyframes readyPulse{0%,100%{box-shadow:0 8px 22px rgba(245,166,35,.45),0 0 0 0 rgba(245,166,35,.5),inset 0 2px 0 rgba(255,255,255,.55)}50%{box-shadow:0 8px 26px rgba(245,166,35,.6),0 0 0 12px rgba(245,166,35,0),inset 0 2px 0 rgba(255,255,255,.55)}}
 .check-btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
-.bowl-zone{margin-top:22px}
-.bowl-label{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.bowl-label .cnt{color:var(--copper);letter-spacing:.02em}
+.bowl-label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.bowl-label .cnt{color:var(--copper);letter-spacing:.02em;white-space:nowrap}
 .bowl-wrap{height:380px;border-radius:18px;position:relative;overflow:hidden;background:linear-gradient(180deg,#241a4f,#2e1b45 80%,#241a3f);box-shadow:inset 0 4px 24px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,247,234,.08);transition:box-shadow .2s}
 .bowl-wrap.bowl-hover{box-shadow:inset 0 4px 24px rgba(0,0,0,.5),0 0 0 3px var(--teal),0 0 26px rgba(46,196,182,.5)}
 #bowlCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:default}
@@ -163,6 +164,44 @@ main{position:relative;z-index:1;padding:92px 16px 48px}
 .ghost.fly .chip{transform:none}
 #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);z-index:1300;background:var(--ink);color:var(--cream);font-size:13.5px;font-weight:500;padding:12px 22px;border-radius:12px;border:1px solid rgba(245,166,35,.5);box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.3,1),opacity .35s;pointer-events:none;max-width:88vw;text-align:center}
 #toast.show{transform:translate(-50%,0);opacity:1}
+
+/* ===== 16:9 / ландшафт: всё в один экран, таблица слева, чаша справа ===== */
+@media (min-width:900px) and (min-height:540px) and (orientation:landscape){
+  :root{--barH:52px}
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  .topbar{padding:0 16px;gap:12px}
+  .brand{font-size:12px}
+  .brand svg{width:26px;height:26px}
+  .pill{padding:5px 12px;font-size:11.5px}
+  .iconbtn{width:36px;height:36px;border-radius:10px}
+  main{position:fixed;inset:var(--barH) 0 0 0;padding:clamp(8px,1.6vh,16px) clamp(10px,1.6vw,20px);display:flex}
+  .task-card{flex:1;width:100%;max-width:1600px;margin:0 auto;display:flex;flex-direction:column;min-height:0;padding:clamp(12px,2.2vh,22px) clamp(14px,1.8vw,26px) clamp(10px,1.6vh,16px);border-radius:20px}
+  .device-head{gap:14px;flex:none}
+  .device-icon{width:clamp(40px,6.4vh,62px);height:clamp(40px,6.4vh,62px);border-radius:14px}
+  .device-icon svg{width:70%;height:70%}
+  .eyebrow{font-size:clamp(9px,1.4vh,11px)}
+  .device-head h1{font-size:clamp(15px,2.7vh,25px);margin:2px 0 3px}
+  .hint{font-size:clamp(10px,1.6vh,12.5px)}
+  .columns{flex:1;display:grid;grid-template-columns:minmax(330px,44fr) 56fr;gap:clamp(12px,1.6vw,22px);margin-top:clamp(8px,1.6vh,16px);min-height:0}
+  .col-left{min-height:0}
+  .table-head{margin-bottom:clamp(4px,1vh,9px);flex:none}
+  .t-label{font-size:clamp(9.5px,1.5vh,11.5px)}
+  .counter{padding:4px 12px;font-size:clamp(10px,1.6vh,12.5px)}
+  .counter .dot{width:8px;height:8px}
+  .slots{flex:1;min-height:0;gap:clamp(5px,1vh,9px)}
+  .slot{flex:1 1 0;min-height:40px;padding:4px 8px 4px 6px;gap:9px;border-radius:12px}
+  .slot .num{width:clamp(24px,3.6vh,32px);height:clamp(24px,3.6vh,32px);font-size:clamp(11px,1.8vh,14px)}
+  .slot .ph{font-size:clamp(10px,1.6vh,12.5px)}
+  .chip{font-size:clamp(10.5px,1.62vh,13.5px);padding:clamp(5px,1.1vh,9px) clamp(6px,1vh,9px);gap:7px;border-radius:9px}
+  .chip .grip svg{width:10px;height:15px}
+  .chip-return{width:24px;height:24px}
+  .check-row{margin-top:clamp(6px,1.2vh,12px);flex:none}
+  .check-btn{font-size:clamp(12px,1.9vh,15px);padding:clamp(9px,1.7vh,15px) clamp(30px,4vw,52px)}
+  .col-right{min-height:0;justify-content:center;gap:clamp(4px,1vh,8px)}
+  .bowl-label{margin-bottom:0;font-size:clamp(9.5px,1.5vh,11.5px);flex:none}
+  .bowl-wrap{flex:1 1 auto;height:auto;min-height:220px;max-height:600px;border-radius:16px}
+  .foot-hint{margin-top:clamp(6px,1.2vh,12px);font-size:clamp(9.5px,1.5vh,11.5px);flex:none}
+}
 @media (max-width:720px){
   .brand span{display:none}
   .pill span{display:none}
@@ -215,17 +254,19 @@ main{position:relative;z-index:1;padding:92px 16px 48px}
 <main>
   <section class="task-card" id="card">
     <div class="device-head" id="deviceHead"></div>
-    <div class="table-zone">
-      <div class="table-head">
-        <span class="t-label">Порядок действий</span>
-        <div class="counter" id="counter" aria-live="polite"><span id="counterText">Заполнено 0 из 5</span><span class="dots" id="dots"></span></div>
+    <div class="columns">
+      <div class="col-left">
+        <div class="table-head">
+          <span class="t-label">Порядок действий</span>
+          <div class="counter" id="counter" aria-live="polite"><span id="counterText">Заполнено 0 из 5</span><span class="dots" id="dots"></span></div>
+        </div>
+        <div class="slots" id="slots" role="list" aria-label="Порядок действий"></div>
+        <div class="check-row" id="checkRow"><button class="check-btn" id="checkBtn">Проверить</button></div>
       </div>
-      <div class="slots" id="slots" role="list" aria-label="Порядок действий"></div>
-      <div class="check-row" id="checkRow"><button class="check-btn" id="checkBtn">Проверить</button></div>
-    </div>
-    <div class="bowl-zone">
-      <div class="bowl-label"><span>Чаша с карточками — тяните или кликните</span><span class="cnt" id="bowlCount"></span></div>
-      <div class="bowl-wrap" id="bowlWrap"><canvas id="bowlCanvas"></canvas></div>
+      <div class="col-right">
+        <div class="bowl-label"><span>Чаша с карточками — тяните или кликните</span><span class="cnt" id="bowlCount"></span></div>
+        <div class="bowl-wrap" id="bowlWrap"><canvas id="bowlCanvas"></canvas></div>
+      </div>
     </div>
     <div class="foot-hint">Карточки в таблице можно перетаскивать между ячейками и менять местами · кнопка ↩ возвращает карточку в чашу</div>
   </section>
